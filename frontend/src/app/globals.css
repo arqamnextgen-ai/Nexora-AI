@@ -1,0 +1,1123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   NEXORA Design System — CSS Custom Properties
+   ============================================ */
+:root {
+  /* Core Brand Palette (SIH26002 Specification) */
+  --nexora-deep-navy: #0F172A;
+  --nexora-navy-surface: #0D1828;
+  --nexora-navy-subtle: #07111F;
+  --nexora-teal: #0D9488;
+  --nexora-emerald: #059669;
+  --nexora-cyan: #0284C7;
+  --nexora-muted-blue: #64748B;
+  --nexora-warning: #D97706;
+  --nexora-critical: #DC2626;
+
+  /* Dashboard Dark Glassmorphic Surfaces */
+  --bg-primary: #07111F;
+  --bg-card: rgba(13, 24, 40, 0.82);
+  --bg-card-solid: #0D1828;
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-sidebar: rgba(7, 17, 31, 0.96);
+  --bg-navbar: rgba(7, 17, 31, 0.90);
+
+  /* Text — light on dark */
+  --text-primary: #E9EEF4;
+  --text-secondary: #94A3B8;
+  --text-muted: #4E6174;
+
+  /* Borders — glass-style */
+  --border-light: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.13);
+  --border-teal: rgba(16, 185, 129, 0.30);
+  --border-glow: rgba(16, 185, 129, 0.22);
+
+  /* Shadows — deep dark glows */
+  --shadow-card: 0 2px 16px rgba(0,0,0,0.45), 0 1px 4px rgba(0,0,0,0.35);
+  --shadow-card-hover: 0 8px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(16, 185, 129, 0.18);
+  --shadow-glow-teal: 0 0 28px rgba(16, 185, 129, 0.25);
+  --shadow-glow-cyan: 0 0 28px rgba(2, 132, 199, 0.25);
+}
+
+/* ============================================
+   Base Reset & Typography
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: #07111F;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.font-mono, code, pre {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* ============================================
+   Custom Gradients & Badges
+   ============================================ */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00E5FF 0%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #10B981 0%, #00E5FF 60%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-navy {
+  background: linear-gradient(180deg, #07111F 0%, #0D1828 100%);
+}
+
+.border-glow-teal {
+  box-shadow: 0 0 15px rgba(11, 143, 120, 0.3);
+  border-color: rgba(11, 143, 120, 0.5);
+}
+
+/* ============================================
+   Keyframe Animations
+   ============================================ */
+
+/* Realistic Perspective Highway Truck Arrival (0–7.5s Approach & Settle) */
+@keyframes truckApproachPerspective {
+  0% {
+    opacity: 0;
+    transform: translate(65px, -65px) scale(0.24) rotate(-1deg);
+    filter: blur(1.5px) brightness(0.6);
+  }
+  15% {
+    opacity: 0.8;
+    transform: translate(45px, -45px) scale(0.38) rotate(-1deg);
+    filter: blur(1px) brightness(0.75);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(25px, -20px) scale(0.65) rotate(0deg);
+    filter: blur(0px) brightness(0.9);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(8px, -5px) scale(0.9) rotate(0deg);
+    filter: blur(0px) brightness(1);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(0.98) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+.animate-truck-perspective {
+  animation: truckApproachPerspective 7.5s cubic-bezier(0.18, 0.89, 0.32, 1) forwards;
+}
+
+/* Subtle Engine Vibration on Settled Truck */
+@keyframes truckAmbient {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1px); }
+}
+
+.animate-truck-ambient {
+  animation: truckAmbient 3s ease-in-out infinite;
+}
+
+/* Satellite Beam Pulsing */
+@keyframes satelliteScan {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scaleX(1.08);
+  }
+}
+
+.animate-satellite-scan {
+  animation: satelliteScan 3s ease-in-out infinite;
+}
+
+/* Glowing Route Dashes */
+@keyframes dashTravel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.animate-route-dash {
+  stroke-dasharray: 8 6;
+  animation: dashTravel 4s linear infinite;
+}
+
+/* Mouse Scroll Indicator */
+@keyframes scrollWheel {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+.animate-scroll-wheel {
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================
+   NEXORA Landing Page Animation System
+   ============================================ */
+
+/* Navbar entrance */
+@keyframes navDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nav-down {
+  animation: navDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hero elements entrance */
+@keyframes heroTitleUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-title {
+  animation: heroTitleUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  opacity: 0;
+}
+
+@keyframes heroSubtitleUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-sub {
+  animation: heroSubtitleUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  opacity: 0;
+}
+
+@keyframes heroCtaScale {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-cta {
+  animation: heroCtaScale 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  opacity: 0;
+}
+
+@keyframes heroCardRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-hero-card-1 {
+  animation: heroCardRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-hero-card-2 {
+  animation: heroCardRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+  opacity: 0;
+}
+
+@keyframes heroBottomCard {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-bottom-card {
+  animation: heroBottomCard 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Technology dashed curved line animation */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 10 8;
+  animation: dashFlow 2.5s linear infinite;
+}
+
+/* Scroll reveal utility classes */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-active {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Subtle Hover Lift (zero layout shifts) */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Button Press Transitions */
+.btn-press {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-truck-perspective {
+    animation: none !important;
+    transform: translate(0px, 0px) scale(1) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ============================================
+   NEXORA UI Card & Input Utilities
+   ============================================ */
+.nexora-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--border-light);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.nexora-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.32) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 16px rgba(16, 185, 129, 0.1) !important;
+}
+
+.nexora-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55), 0 0 0 1px rgba(16, 185, 129, 0.2), var(--shadow-glow-teal);
+}
+
+.nexora-input {
+  background-color: #F8FAFC;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.nexora-input:focus {
+  background-color: #FFFFFF;
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.nexora-input::placeholder {
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+/* Page load & Stagger Animations */
+@keyframes dashContentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sidebarSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes liveStatusGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.8));
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.75;
+    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.95));
+  }
+}
+
+@keyframes subtleSlowParallax {
+  0%, 100% {
+    transform: scale(1.02) translate(0px, 0px);
+  }
+  50% {
+    transform: scale(1.03) translate(-3px, -2px);
+  }
+}
+
+@keyframes faintDataPulse {
+  0%, 100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+.animate-dash-content {
+  animation: dashContentFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-header-enter {
+  animation: headerSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sidebar-enter {
+  animation: sidebarSlideRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.live-status-dot {
+  animation: liveStatusGlow 2.4s ease-in-out infinite;
+}
+
+.animate-bg-parallax {
+  animation: subtleSlowParallax 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-data-ambience {
+  animation: faintDataPulse 8s ease-in-out infinite;
+}
+
+/* Staggered grid cards entrance */
+main .grid > div {
+  animation: dashContentFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+main .grid > div:nth-child(1) { animation-delay: 0.03s; }
+main .grid > div:nth-child(2) { animation-delay: 0.06s; }
+main .grid > div:nth-child(3) { animation-delay: 0.09s; }
+main .grid > div:nth-child(4) { animation-delay: 0.12s; }
+main .grid > div:nth-child(5) { animation-delay: 0.15s; }
+main .grid > div:nth-child(6) { animation-delay: 0.18s; }
+main .grid > div:nth-child(n+7) { animation-delay: 0.21s; }
+
+/* Subtle button transitions */
+button:not(:disabled) {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Comfortable Enterprise Button & Tab Classes */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #0B8F78 0%, #10B981 50%, #00E5FF 100%);
+  color: #FFFFFF;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(11, 143, 120, 0.35);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(11, 143, 120, 0.45);
+  filter: brightness(1.06);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #CBD5E1;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #E9EEF4;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #DC2626, #EF4444);
+  color: #FFFFFF;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+
+/* ============================================
+   Dashboard Action Button Global Standards
+   All buttons inside dashboard sections should
+   have comfortable, professional sizing
+   ============================================ */
+
+/* Dashboard-specific action buttons use inline classes — 
+   ensure common patterns get proper sizing via min-height override */
+.dashboard-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 0.625rem;
+  transition: all 0.18s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Navigation tab items - ensure proper height */
+.nexora-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.nexora-tab.active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #34D399;
+}
+
+.nexora-tab:not(.active) {
+  color: #64748B;
+}
+
+.nexora-tab:not(.active):hover {
+  background: rgba(255,255,255,0.07);
+  color: #CBD5E1;
+}
+
+.nav-group-label {
+  padding: 0 0.75rem;
+  font-size: 0.625rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4E6174;
+  margin-bottom: 0.375rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748B;
+  transition: all 0.15s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.07);
+  color: #CBD5E1;
+}
+
+.nav-item.active {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #34D399;
+  font-weight: 700;
+}
+
+/* Form Inputs — dark glass version */
+.nexora-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.625rem;
+  color: #E9EEF4;
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.nexora-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.nexora-input::placeholder {
+  color: #4E6174;
+}
+
+.nexora-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.25rem;
+}
+
+/* Badge Utilities — dark theme */
+.nexora-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.6875rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.375rem;
+  border-width: 1px;
+}
+
+.badge-success {
+  background-color: rgba(5, 150, 105, 0.15);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #34D399;
+}
+
+.badge-warning {
+  background-color: rgba(217, 119, 6, 0.15);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: #FCD34D;
+}
+
+.badge-critical {
+  background-color: rgba(220, 38, 38, 0.15);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #F87171;
+}
+
+.badge-info {
+  background-color: rgba(14, 165, 233, 0.15);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #38BDF8;
+}
+
+/* Scrollbar Customization — dark */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.03);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.45);
+}
+
+/* Dark glass panel utility for inline usage */
+.glass-panel {
+  background: rgba(13, 24, 40, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0.875rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+/* Text utilities for dark dashboard */
+.dash-label {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.dash-value {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ============================================================
+   NEXORA Dark Dashboard — Global Override System
+   Refines all light/white content boxes into readable,
+   premium dark glassmorphic panels with high text contrast.
+   Scoped to main > * so landing, login, register are untouched.
+   ============================================================ */
+
+/* Override bg-white and light panel backgrounds to readable glassmorphism */
+main .bg-white,
+main [class*="bg-white/"] {
+  background: rgba(13, 24, 40, 0.88) !important;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Subtle sub-panels and nested containers */
+main .bg-slate-50,
+main .bg-slate-100,
+main .bg-gray-50,
+main .bg-gray-100,
+main [class*="bg-slate-50/"],
+main [class*="bg-slate-100/"],
+main [class*="bg-gray-50/"] {
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+/* Glass borders for light-mode border classes */
+main .border-slate-100,
+main .border-slate-200,
+main .border-gray-100,
+main .border-gray-200,
+main [class*="border-slate-200/"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+main .border-slate-300,
+main .border-gray-300 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* High-contrast text overrides for clear readability on dark panels */
+main .text-slate-900,
+main .text-gray-900 {
+  color: #FFFFFF !important;
+}
+main .text-slate-800,
+main .text-gray-800 {
+  color: #F8FAFC !important;
+}
+main .text-slate-700,
+main .text-gray-700 {
+  color: #E2E8F0 !important;
+}
+main .text-slate-650 {
+  color: #CBD5E1 !important;
+}
+main .text-slate-600,
+main .text-gray-600 {
+  color: #CBD5E1 !important;
+}
+main .text-slate-500,
+main .text-gray-500 {
+  color: #94A3B8 !important;
+}
+main .text-slate-400,
+main .text-gray-400 {
+  color: #8FA0B4 !important;
+}
+
+/* Override hover states */
+main .hover\:bg-slate-50:hover,
+main .hover\:bg-slate-100:hover,
+main .hover\:bg-gray-50:hover,
+main .hover\:bg-gray-100:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+main .hover\:bg-slate-200:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+main .hover\:text-slate-800:hover,
+main .hover\:text-slate-900:hover,
+main .hover\:text-gray-800:hover,
+main .hover\:text-gray-900:hover {
+  color: #FFFFFF !important;
+}
+
+/* Override shadow-sm / shadow-card on panels */
+main .shadow-sm,
+main .shadow-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Form inputs, textareas, and dropdown selects */
+main select.bg-transparent {
+  background: transparent !important;
+  color: #CBD5E1 !important;
+}
+main input[type="text"],
+main input[type="number"],
+main input[type="email"],
+main input[type="search"],
+main textarea,
+main select:not(.bg-transparent) {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
+}
+main input::placeholder,
+main textarea::placeholder {
+  color: #64748B !important;
+}
+main select option {
+  background-color: #0D1828 !important;
+  color: #F1F5F9 !important;
+}
+main input:focus,
+main textarea:focus,
+main select:focus {
+  border-color: rgba(16, 185, 129, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+  outline: none !important;
+}
+
+/* Table elements */
+main table {
+  color: #CBD5E1;
+}
+main th {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #94A3B8 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+main td {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  color: #CBD5E1 !important;
+}
+main tr:hover td {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+main tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* KPI icon background badges & status pills */
+main .bg-red-50, main .bg-red-100 { background: rgba(220, 38, 38, 0.14) !important; }
+main .bg-amber-50, main .bg-amber-100, main .bg-yellow-50, main .bg-yellow-100 { background: rgba(217, 119, 6, 0.14) !important; }
+main .bg-emerald-50, main .bg-emerald-100 { background: rgba(5, 150, 105, 0.14) !important; }
+main .bg-cyan-50, main .bg-cyan-100 { background: rgba(6, 182, 212, 0.14) !important; }
+main .bg-blue-50, main .bg-blue-100 { background: rgba(37, 99, 235, 0.14) !important; }
+main .bg-purple-50, main .bg-purple-100 { background: rgba(139, 92, 246, 0.14) !important; }
+main .bg-indigo-50, main .bg-indigo-100 { background: rgba(79, 70, 229, 0.14) !important; }
+main .bg-teal-50, main .bg-teal-100 { background: rgba(13, 148, 136, 0.14) !important; }
+main .bg-orange-50, main .bg-orange-100 { background: rgba(234, 88, 12, 0.14) !important; }
+main .bg-green-50, main .bg-green-100 { background: rgba(22, 163, 74, 0.14) !important; }
+main .bg-pink-50, main .bg-pink-100 { background: rgba(219, 39, 119, 0.14) !important; }
+
+/* Status badge borders */
+main .border-red-200 { border-color: rgba(220, 38, 38, 0.35) !important; }
+main .border-amber-200, main .border-yellow-200 { border-color: rgba(217, 119, 6, 0.35) !important; }
+main .border-emerald-200 { border-color: rgba(5, 150, 105, 0.35) !important; }
+main .border-cyan-200 { border-color: rgba(6, 182, 212, 0.35) !important; }
+main .border-blue-200 { border-color: rgba(37, 99, 235, 0.35) !important; }
+main .border-purple-200 { border-color: rgba(139, 92, 246, 0.35) !important; }
+main .border-indigo-200 { border-color: rgba(79, 70, 229, 0.35) !important; }
+main .border-teal-200 { border-color: rgba(13, 148, 136, 0.35) !important; }
+main .border-green-200 { border-color: rgba(22, 163, 74, 0.35) !important; }
+
+/* Status badge & tag text colors */
+main .text-red-600, main .text-red-700, main .text-red-800 { color: #F87171 !important; }
+main .text-amber-600, main .text-amber-700, main .text-amber-800, main .text-yellow-600, main .text-yellow-700, main .text-yellow-800 { color: #FCD34D !important; }
+main .text-emerald-600, main .text-emerald-700, main .text-emerald-800 { color: #34D399 !important; }
+main .text-cyan-600, main .text-cyan-700, main .text-cyan-800 { color: #22D3EE !important; }
+main .text-blue-600, main .text-blue-700, main .text-blue-800 { color: #60A5FA !important; }
+main .text-purple-600, main .text-purple-700, main .text-purple-800 { color: #C084FC !important; }
+main .text-indigo-600, main .text-indigo-700, main .text-indigo-800 { color: #818CF8 !important; }
+main .text-teal-600, main .text-teal-700, main .text-teal-800 { color: #2DD4BF !important; }
+main .text-green-600, main .text-green-700, main .text-green-800 { color: #4ADE80 !important; }
+main .text-orange-600, main .text-orange-700, main .text-orange-800 { color: #FB923C !important; }
+main .text-pink-600, main .text-pink-700, main .text-pink-800 { color: #F472B6 !important; }
+
+/* Recharts dark styling */
+main .recharts-text { fill: #8FA0B4 !important; }
+main .recharts-cartesian-axis-line { stroke: rgba(255,255,255,0.08) !important; }
+main .recharts-cartesian-grid-horizontal line,
+main .recharts-cartesian-grid-vertical line { stroke: rgba(255,255,255,0.05) !important; }
+main .recharts-legend-item-text { color: #CBD5E1 !important; }
+main .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(13, 24, 40, 0.95) !important;
+  border-color: rgba(255,255,255,0.12) !important;
+  color: #F8FAFC !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+main .recharts-default-tooltip .recharts-tooltip-label { color: #94A3B8 !important; }
+
+/* ============================================================
+   NEXORA Professional Incident Report Print System
+   Outputs a pristine, official A4 document while hiding all
+   dashboard navigation, background layers, sidebars, and UI.
+   ============================================================ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 15mm 15mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Completely hide all screen dashboard UI elements */
+  aside,
+  header,
+  nav,
+  .no-print,
+  .print\:hidden,
+  .fixed,
+  button,
+  form,
+  .nexora-card,
+  [role="dialog"],
+  div[class*="fixed"],
+  div[class*="pointer-events-none"] {
+    display: none !important;
+  }
+
+  /* Ensure main wrapper allows print document to render */
+  main,
+  div[class*="flex-1"] {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  /* Display print document cleanly */
+  #nexora-print-document {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  #nexora-print-document * {
+    visibility: visible !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  #nexora-print-document img {
+    max-width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #nexora-print-document h1,
+  #nexora-print-document h2,
+  #nexora-print-document h3 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .page-break-inside-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+
+

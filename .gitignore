@@ -1,0 +1,44 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+GHHH.txt
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local SQLite Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups, Migration Logs & Temporary Files
+backend1111.zip
+backend/New folder/
+mv_step_*.txt
+Listed directory SIH%20HACKATHON.txt
+clean_frontend.py
+
+# Duplicate large video (nexora-demo.mp4 is tracked via Git LFS)
+frontend/public/videos/WhatsApp Video*.mp4
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
